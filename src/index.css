@@ -1,0 +1,279 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Arkaay Analytics - Minimalist Elegant Theme
+   A clean, sophisticated color scheme with subtle colors and excellent readability
+   All colors in HSL for consistency and easy adjustments
+*/
+
+@layer base {
+  :root {
+    /* Base Colors - Higher contrast */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    /* Card */
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    /* Primary - Deeper Blue */
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+
+    /* Secondary - Light Gray */
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+
+    /* Muted - Medium Gray */
+    --muted: 210 10% 94%;
+    --muted-foreground: 215.4 16.3% 36.9%;
+
+    /* Accent - Vibrant Teal */
+    --accent: 189 94% 38%;
+    --accent-foreground: 210 40% 98%;
+
+    /* Destructive - Soft Red */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Borders */
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 217.2 91.2% 59.8%;
+
+    /* Border Radius */
+    --radius: 0.5rem;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222.2 47.4% 11.2%;
+    --sidebar-primary: 217.2 91.2% 59.8%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 210 20% 97%;
+    --sidebar-accent-foreground: 222.2 47.4% 11.2%;
+    --sidebar-border: 214.3 31.8% 91.4%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Base Colors - Higher contrast */
+    --background: 222.2 47.4% 5.2%;
+    --foreground: 210 40% 98%;
+
+    /* Card */
+    --card: 222.2 47.4% 7.2%;
+    --card-foreground: 210 40% 98%;
+
+    /* Popover */
+    --popover: 222.2 47.4% 7.2%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Primary - Brighter Blue */
+    --primary: 217.2 91.2% 65.2%;
+    --primary-foreground: 210 40% 98%;
+
+    /* Secondary - Darker Gray */
+    --secondary: 215 25% 27%;
+    --secondary-foreground: 210 40% 98%;
+
+    /* Muted - Darker Gray */
+    --muted: 215 25% 27%;
+    --muted-foreground: 215 20.2% 70.1%;
+
+    /* Accent - Brighter Teal */
+    --accent: 189 94% 48%;
+    --accent-foreground: 210 40% 98%;
+
+    /* Destructive - Soft Red */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Borders */
+    --border: 215 25% 22%;
+    --input: 215 25% 22%;
+    --ring: 217.2 91.2% 62.2%;
+
+    /* Sidebar */
+    --sidebar-background: 222.2 47.4% 11.2%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 217.2 91.2% 62.2%;
+    --sidebar-primary-foreground: 222.2 47.4% 11.2%;
+    --sidebar-accent: 215 25% 22%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 215 25% 22%;
+    --sidebar-ring: 217.2 91.2% 62.2%;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background:
+      radial-gradient(circle at 20% -10%, hsl(var(--accent) / 0.3) 0%, transparent 55%),
+      radial-gradient(circle at 80% 0%, hsl(var(--primary) / 0.28) 0%, transparent 45%),
+      radial-gradient(circle at 50% 120%, hsl(var(--secondary) / 0.35) 0%, transparent 55%),
+      linear-gradient(160deg, hsl(var(--background)) 0%, hsl(var(--background)) 45%, hsl(var(--secondary)) 100%);
+    background-attachment: fixed;
+    font-family: "Prompt", "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cpath fill='rgba(255,255,255,0.03)' d='M0 160L160 0H80L0 80z'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    mix-blend-mode: screen;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      450px circle at var(--cursor-x) var(--cursor-y),
+      hsl(var(--primary) / 0.4),
+      transparent 70%
+    );
+    opacity: var(--cursor-opacity);
+    transition: opacity 0.3s ease;
+    mix-blend-mode: screen;
+  }
+
+  ::selection {
+    background-color: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+  }
+}
+
+/* Scroll fade-in animation */
+@layer utilities {
+  /* Glass Panel */
+  .glass-panel {
+    @apply rounded-xl border border-border/60 bg-card/90 shadow-sm backdrop-blur-sm transition-all duration-200 ease-in-out;
+    border: 1px solid hsl(var(--border) / 0.7);
+    background-color: hsl(var(--card) / 0.95);
+  }
+
+  .glass-panel:hover {
+    @apply shadow-md;
+    border: 1px solid hsl(var(--border) / 0.9);
+    background-color: hsl(var(--card));
+  }
+
+  /* Interactive Elements */
+  button, a, .interactive {
+    @apply transition-all duration-200 ease-out;
+  }
+
+  button:not(:disabled):hover, a:not(:disabled):hover, .interactive:not(:disabled):hover {
+    @apply opacity-90 -translate-y-0.5;
+  }
+
+  /* Focus States */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary/50 ring-offset-2 ring-offset-background;
+  }
+
+  /* Subtle Animations */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+
+  /* Typography */
+  .section-eyebrow {
+    @apply text-xs font-medium uppercase tracking-widest text-muted-foreground;
+    letter-spacing: 0.2em;
+    color: hsl(var(--muted-foreground) / 0.9);
+  }
+
+  .section-heading {
+    @apply text-3xl md:text-5xl font-semibold text-foreground tracking-tight;
+    line-height: 1.2;
+  }
+
+  .text-subtle {
+    color: hsl(var(--muted-foreground) / 0.9);
+  }
+  
+  /* Utility Classes */
+  .transition-smooth {
+    @apply transition-all duration-200 ease-out;
+  }
+  
+  .card-hover {
+    @apply transition-smooth hover:shadow-md hover:border-border/60;
+  }
+
+  .neon-title {
+    text-shadow:
+      0 0 20px hsl(var(--primary) / 0.45),
+      0 0 48px hsl(var(--primary) / 0.25);
+  }
+
+  .glow-ring {
+    background:
+      conic-gradient(from 180deg at 50% 50%, hsl(var(--primary)) 0deg, hsl(var(--accent)) 160deg, transparent 320deg);
+    @apply rounded-full p-[1px];
+  }
+
+  .card-glow:hover {
+    box-shadow: 0 0 45px hsl(var(--primary) / 0.2);
+  }
+
+  .hover-lift {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-8px) scale(1.02);
+  }
+
+  .xp-grid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(transparent 96%, hsl(var(--border)) 97%), linear-gradient(90deg, transparent 96%, hsl(var(--border)) 97%);
+    background-size: 140px 140px;
+    opacity: 0.1;
+    pointer-events: none;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
