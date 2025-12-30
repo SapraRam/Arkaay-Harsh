@@ -142,21 +142,6 @@
     mix-blend-mode: screen;
   }
 
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(
-      450px circle at var(--cursor-x) var(--cursor-y),
-      hsl(var(--primary) / 0.4),
-      transparent 70%
-    );
-    opacity: var(--cursor-opacity);
-    transition: opacity 0.3s ease;
-    mix-blend-mode: screen;
-  }
-
   ::selection {
     background-color: hsl(var(--accent));
     color: hsl(var(--accent-foreground));
